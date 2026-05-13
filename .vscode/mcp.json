@@ -1,0 +1,63 @@
+{
+  "servers": {
+    "lawtimate-api": {
+      "command": "/home/kalp/.nvm/versions/node/v22.15.0/bin/node",
+      "args": [
+        "/home/kalp/Develop/github-copilot/swagger-mcp-server/dist/server.js"
+      ],
+      "env": {
+        "API_EMAIL": "<Email>",
+        "API_PASSWORD": "<Password>"
+      },
+      "type": "stdio"
+    },
+    "com.figma.mcp/mcp": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp",
+      "gallery": "https://api.mcp.github.com",
+      "version": "1.0.3"
+    },
+    "postman-local": {
+      "type": "stdio",
+      "command": "/home/kalp/.nvm/versions/node/v22.15.0/bin/node",
+      "args": [
+        "/home/kalp/node_modules/@postman/postman-mcp-server/dist/src/index.js"
+      ],
+      "env": {
+        "POSTMAN_API_KEY": "${input:postman_api_key}"
+      }
+    },
+    "Projects-Task-Management": {
+      "type": "http",
+      "url": "https://projects-task-management-923164160.zohomcp.com/mcp/fdae123d326f8121b23e00e2effb45b8/message"
+    },
+    "io.github.getsentry/sentry-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@sentry/mcp-server@0.25.0"],
+      "env": {
+        "SENTRY_ACCESS_TOKEN": "${input:SENTRY_ACCESS_TOKEN}"
+      },
+      "gallery": "https://api.mcp.github.com",
+      "version": "0.25.0"
+    }
+  },
+  "inputs": [
+    {
+      "id": "args",
+      "type": "promptString",
+      "description": "MCP Server Arguments"
+    },
+    {
+      "id": "postman_api_key",
+      "type": "promptString",
+      "description": "Postman API Key"
+    },
+    {
+      "id": "SENTRY_ACCESS_TOKEN",
+      "type": "promptString",
+      "description": "Your Sentry user authentication token",
+      "password": true
+    }
+  ]
+}
